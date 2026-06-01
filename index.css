@@ -1,0 +1,1588 @@
+/* ==========================================================================
+   RG SALES CALCULATOR - PREMIUM STYLING SYSTEM
+   Built with Vanilla CSS, HSL Color Tokens, and Glassmorphic Elements
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design System & Theme Custom Variables
+   -------------------------------------------------------------------------- */
+:root {
+  /* Font Family */
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Common Transition */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.15);
+  --shadow-glow: 0 0 15px rgba(220, 38, 38, 0.25);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Theme: Dark Mode (Default / Black and Crimson Red Mode) */
+  --bg-app: hsl(220, 25%, 7%);
+  --bg-surface: hsl(220, 20%, 11%);
+  --bg-surface-glass: rgba(17, 24, 39, 0.7);
+  --border-color: hsl(220, 15%, 20%);
+  --border-glow: hsl(354, 75%, 50%);
+  --text-primary: hsl(210, 20%, 95%);
+  --text-muted: hsl(215, 15%, 65%);
+  
+  /* Palette Colors */
+  --primary: hsl(354, 75%, 50%);          /* Beautiful striking Crimson Red */
+  --primary-hover: hsl(354, 75%, 40%);
+  --primary-light: hsl(354, 75%, 88%);
+  
+  --secondary: hsl(354, 60%, 45%);        /* Deep Crimson */
+  --secondary-hover: hsl(354, 60%, 35%);
+  
+  --success: hsl(142, 69%, 45%);          /* Emerald Green */
+  --success-bg: rgba(16, 185, 129, 0.1);
+  --danger: hsl(350, 89%, 60%);           /* Rose Red */
+  --danger-bg: rgba(244, 63, 94, 0.1);
+  --warning: hsl(45, 93%, 47%);           /* Amber Yellow */
+  --info: hsl(193, 82%, 46%);             /* Light Blue */
+  
+  --table-zebra: hsl(220, 20%, 13%);
+  --table-hover: hsl(220, 20%, 16%);
+  --table-sticky-bg: hsl(220, 20%, 11%);
+  
+  --input-bg: hsl(220, 15%, 15%);
+  --input-focus: hsl(354, 75%, 50%);
+}
+
+/* Light Theme Overrides (White and Red Theme - Default) */
+[data-theme="light"] {
+  --bg-app: hsl(354, 25%, 97%);           /* Warm, premium off-white background */
+  --bg-surface: hsl(0, 0%, 100%);         /* Pure white cards and forms */
+  --bg-surface-glass: rgba(255, 255, 255, 0.85);
+  --border-color: hsl(354, 15%, 89%);      /* Soft warm-grey borders */
+  --border-glow: hsl(354, 75%, 50%);       /* Vibrant red highlights */
+  --text-primary: hsl(354, 30%, 12%);     /* Deep rich slate-crimson text */
+  --text-muted: hsl(354, 10%, 45%);
+  
+  --primary: hsl(354, 75%, 50%);          /* Beautiful striking Crimson Red */
+  --primary-hover: hsl(354, 75%, 40%);
+  --primary-light: hsl(354, 75%, 92%);
+  
+  --table-zebra: hsl(354, 20%, 98%);
+  --table-hover: hsl(354, 20%, 94%);
+  --table-sticky-bg: hsl(0, 0%, 100%);
+  
+  --input-bg: hsl(354, 20%, 94%);
+  --input-focus: hsl(354, 75%, 50%);
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.08);
+  --shadow-glow: 0 0 15px rgba(220, 38, 38, 0.15);
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Global Layout Styles
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 24px;
+  gap: 24px;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+/* Scrollbars custom styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: var(--radius-sm);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* --------------------------------------------------------------------------
+   3. Typography & Global Elements
+   -------------------------------------------------------------------------- */
+h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--text-primary), var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   4. App Header & Metadata Layout
+   -------------------------------------------------------------------------- */
+.app-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  background-color: var(--bg-surface-glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-md);
+  gap: 24px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-glow);
+}
+
+.logo-icon {
+  width: 24px;
+  height: 24px;
+  color: white;
+}
+
+.brand-text .subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  display: block;
+  margin-top: 2px;
+}
+
+/* Metadata Bar inputs */
+.metadata-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(130px, 1fr));
+  gap: 16px;
+}
+
+.metadata-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metadata-item label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.metadata-item label i {
+  width: 13px;
+  height: 13px;
+}
+
+.metadata-item input {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+  width: 100%;
+}
+
+.metadata-item input:focus {
+  outline: none;
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.15);
+  background-color: var(--bg-surface);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   5. Stat Dashboard Cards
+   -------------------------------------------------------------------------- */
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(315px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--input-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  flex-shrink: 0;
+  transition: var(--transition-smooth);
+}
+
+.stat-card:hover .stat-icon {
+  background: var(--primary);
+  color: white;
+}
+
+.stat-details h3 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 1.52rem;
+  font-weight: 700;
+  margin: 4px 0;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+  word-break: keep-all;
+}
+
+.stat-trend {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-trend i {
+  width: 14px;
+  height: 14px;
+}
+
+/* Theme customizations on Stat Cards */
+.stat-card.revenue .stat-icon {
+  color: var(--primary);
+}
+.stat-card.revenue:hover .stat-icon {
+  background: var(--primary);
+}
+.stat-card.volumes .stat-icon {
+  color: var(--secondary);
+}
+.stat-card.volumes:hover .stat-icon {
+  background: var(--secondary);
+}
+.stat-card.distributors .stat-icon {
+  color: var(--info);
+}
+.stat-card.distributors:hover .stat-icon {
+  background: var(--info);
+}
+.stat-card.top-performer .stat-icon {
+  color: var(--warning);
+}
+.stat-card.top-performer:hover .stat-icon {
+  background: var(--warning);
+}
+
+/* --------------------------------------------------------------------------
+   6. Main Workspace Split Layout
+   -------------------------------------------------------------------------- */
+.main-workspace {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 1200px) {
+  .main-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.grid-panel {
+  overflow: hidden; /* Avoid container overflow */
+}
+
+/* --------------------------------------------------------------------------
+   7. Sidebar Panel Cards & Product Rates
+   -------------------------------------------------------------------------- */
+.panel-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.panel-title i {
+  color: var(--primary);
+  width: 18px;
+  height: 18px;
+}
+
+/* Operations button grid */
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* Rates Card Design */
+.rates-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.rates-header-toggle {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+
+.rates-header-toggle .panel-title {
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.rates-container {
+  padding: 0 24px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 800px;
+  transition: max-height 0.4s cubic-bezier(0, 1, 0, 1), padding 0.3s ease;
+  overflow: hidden;
+}
+
+.rates-card.collapsed .rates-container {
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.rates-chevron {
+  transition: transform 0.3s ease;
+}
+
+.rates-card.collapsed #rates-chevron {
+  transform: rotate(180deg);
+}
+
+.rates-tip {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.rates-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 4px;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.rate-editor-row {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  align-items: center;
+  gap: 12px;
+}
+
+.rate-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.rate-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.rate-currency-prefix {
+  position: absolute;
+  left: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.rate-input-field {
+  width: 100%;
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 6px 8px 6px 20px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  text-align: right;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+}
+
+.rate-input-field:focus {
+  outline: none;
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.15);
+  background-color: var(--bg-surface);
+}
+
+.rates-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Instructions card */
+.help-card {
+  background: linear-gradient(180deg, var(--bg-surface), rgba(99, 102, 241, 0.03));
+}
+
+.help-list {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.help-list li {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.help-list li strong {
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   8. Main Grid Panel & Table Design
+   -------------------------------------------------------------------------- */
+.grid-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.grid-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.grid-title-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.grid-title-area h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.grid-title-area h2 i {
+  color: var(--primary);
+  width: 20px;
+  height: 20px;
+}
+
+.record-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 50px;
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+}
+
+.record-badge.active {
+  background-color: rgba(20, 184, 166, 0.1);
+  color: var(--primary);
+  border-color: rgba(20, 184, 166, 0.3);
+}
+
+/* Search bar styling */
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box i {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-box input {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 8px 12px 8px 36px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  width: 280px;
+  transition: var(--transition-smooth);
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
+  background-color: var(--bg-surface);
+  width: 320px;
+}
+
+/* Large Grid Table Scroll Wrapping */
+.table-outer-wrapper {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  background-color: var(--bg-surface);
+}
+
+.table-scroll-container {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.sales-grid-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.82rem;
+  table-layout: auto;
+}
+
+/* Header Cells Styling */
+.sales-grid-table th {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  white-space: nowrap;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sales-grid-table tr.main-headers th {
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.group-header {
+  font-weight: 700;
+  text-align: center;
+}
+
+.group-liters { border-bottom: 2px solid var(--primary); }
+.group-tins { border-bottom: 2px solid var(--secondary); }
+.group-powders { border-bottom: 2px solid var(--info); }
+.group-bars { border-bottom: 2px solid var(--warning); }
+
+.product-th {
+  text-align: center !important;
+  font-weight: 700 !important;
+}
+
+/* Body Rows & Columns */
+.sales-grid-table td {
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  vertical-align: middle;
+  height: 48px;
+}
+
+.sales-grid-table tbody tr {
+  transition: var(--transition-smooth);
+}
+
+.sales-grid-table tbody tr:nth-child(even) {
+  background-color: var(--table-zebra);
+}
+
+.sales-grid-table tbody tr:hover {
+  background-color: var(--table-hover);
+}
+
+/* Executive Group Separator Row */
+.exe-group-header-row {
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.08) 0%, rgba(220, 38, 38, 0.01) 70%, transparent 100%) !important;
+  font-weight: 700;
+  color: var(--primary) !important;
+  font-size: 0.86rem;
+  border-left: 4px solid var(--primary);
+}
+
+.exe-group-header-row td {
+  height: 40px;
+  padding-left: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* Executive Subtotal Row */
+.exe-group-subtotal-row {
+  background-color: rgba(220, 38, 38, 0.03) !important;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.exe-group-subtotal-row td {
+  height: 40px;
+  border-top: 2px solid var(--border-color);
+  border-bottom: 2px solid var(--border-color);
+}
+
+/* --------------------------------------------------------------------------
+   9. Sticky Columns Configuration (SaaS Grade)
+   -------------------------------------------------------------------------- */
+.sticky-left-1 {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  background-color: inherit;
+  width: 50px;
+  text-align: center;
+}
+
+.sticky-left-2 {
+  position: sticky;
+  left: 50px;
+  z-index: 5;
+  background-color: inherit;
+  width: 110px;
+  font-weight: 600;
+}
+
+.sticky-left-3 {
+  position: sticky;
+  left: 160px;
+  z-index: 5;
+  background-color: inherit;
+  width: 110px;
+  font-weight: 600;
+}
+
+.sticky-left-4 {
+  position: sticky;
+  left: 270px;
+  z-index: 5;
+  background-color: inherit;
+  width: 200px;
+  font-weight: 600;
+  border-right: 2px solid var(--border-color) !important;
+}
+
+.sticky-left-combined {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  background-color: inherit;
+  border-right: 2px solid var(--border-color) !important;
+}
+
+/* Apply higher z-index to sticky header cells so scroll goes beneath */
+.sales-grid-table th.sticky-left-1,
+.sales-grid-table th.sticky-left-2,
+.sales-grid-table th.sticky-left-3,
+.sales-grid-table th.sticky-left-4 {
+  z-index: 15;
+  background-color: var(--input-bg);
+}
+
+/* Highlight the sticky separator line in rows */
+.sales-grid-table tr:hover td.sticky-left-4 {
+  border-right: 2px solid var(--primary) !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. Interactive Input Fields Inside Grid
+   -------------------------------------------------------------------------- */
+.grid-qty-input {
+  width: 62px;
+  height: 32px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-primary);
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-smooth);
+}
+
+/* Hide spin-buttons */
+.grid-qty-input::-webkit-outer-spin-button,
+.grid-qty-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.grid-qty-input {
+  -moz-appearance: textfield;
+}
+
+.grid-qty-input:hover {
+  background-color: var(--input-bg);
+  border-color: var(--border-color);
+}
+
+.grid-qty-input:focus {
+  outline: none;
+  background-color: var(--bg-surface);
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.2);
+  font-weight: 700;
+  color: var(--primary);
+  width: 70px;
+}
+
+/* Values Columns */
+.col-value-calculated {
+  text-align: right;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Sub-Total values formatting */
+.subtotal-val-calculated {
+  color: var(--primary) !important;
+}
+
+/* Inline contenteditable text elements (Distributor and Executive Name) */
+.editable-cell-text {
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-block;
+  width: 100%;
+  transition: var(--transition-smooth);
+}
+
+.editable-cell-text:hover {
+  background-color: var(--input-bg);
+  color: var(--primary);
+}
+
+.editable-cell-text:focus {
+  outline: none;
+  background-color: var(--bg-surface);
+  box-shadow: 0 0 0 2px var(--primary);
+  cursor: text;
+}
+
+/* Footer Totals rows */
+.totals-row {
+  font-weight: 700;
+  background-color: var(--bg-surface) !important;
+}
+
+.totals-row td {
+  height: 44px;
+}
+
+.sum-qty-row {
+  border-top: 3px solid var(--border-color);
+  color: var(--text-muted);
+}
+
+.sum-val-row {
+  border-bottom: 3px double var(--primary);
+  color: var(--primary);
+  font-size: 0.85rem;
+}
+
+.sum-qty-row td, .sum-val-row td {
+  text-align: center;
+}
+
+.totals-row #grand-total-qty,
+.totals-row #grand-total-val {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+/* --------------------------------------------------------------------------
+   11. Buttons & Interaction States
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  padding: 0;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-glow);
+  opacity: 1;
+}
+
+.btn-secondary {
+  background-color: var(--secondary);
+  border: 1px solid var(--secondary);
+  color: white;
+}
+.btn-secondary:hover {
+  background-color: var(--secondary-hover);
+  border-color: var(--secondary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-success {
+  background: var(--secondary);
+  border: 1px solid var(--secondary);
+  color: white;
+}
+.btn-success:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.btn-danger-outline {
+  background-color: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.btn-danger-outline:hover {
+  background-color: var(--danger);
+  color: white;
+}
+
+.btn-secondary-outline {
+  background-color: transparent;
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+.btn-secondary-outline:hover {
+  background-color: var(--input-bg);
+  border-color: var(--text-muted);
+}
+
+.btn-back-header {
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+  background-color: transparent !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-back-header:hover {
+  background-color: var(--primary-light) !important;
+  border-color: var(--primary-hover) !important;
+  color: var(--primary-hover) !important;
+}
+
+.btn-danger-link {
+  background: none;
+  border: none;
+  color: var(--danger);
+  padding: 4px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  border-radius: var(--radius-sm);
+}
+.btn-danger-link:hover {
+  background-color: var(--danger-bg);
+}
+
+/* Bottom Grid Actions */
+.grid-actions-bottom {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Theme Toggle Button Icon Handlers */
+#theme-toggle .sun-icon {
+  display: none;
+}
+#theme-toggle .moon-icon {
+  display: block;
+}
+
+[data-theme="light"] #theme-toggle .sun-icon {
+  display: block;
+  color: var(--warning);
+}
+[data-theme="light"] #theme-toggle .moon-icon {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   12. Responsive Grid Utility Styles
+   -------------------------------------------------------------------------- */
+.text-right { text-align: right !important; }
+.text-center { text-align: center !important; }
+.font-bold { font-weight: 700; }
+.text-success { color: var(--success); }
+.text-info { color: var(--info); }
+.text-warning { color: var(--warning); }
+.text-danger { color: var(--danger); }
+
+/* --------------------------------------------------------------------------
+   13. Modals & Dialog Windows
+   -------------------------------------------------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition-smooth);
+}
+
+.modal-backdrop.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 460px;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(20px);
+  transition: var(--transition-smooth);
+  overflow: hidden;
+}
+
+.modal-backdrop.show .modal-card {
+  transform: translateY(0);
+}
+
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+}
+
+.modal-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group input {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  transition: var(--transition-smooth);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
+  background-color: var(--bg-surface);
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   14. Application Footer
+   -------------------------------------------------------------------------- */
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-color);
+  padding-top: 20px;
+  margin-top: 24px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dev-tag {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--primary);
+}
+
+/* --------------------------------------------------------------------------
+   15. Empty State Upload Overlay & Custom Unit Header Inputs
+   -------------------------------------------------------------------------- */
+.empty-grid-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  text-align: center;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-md);
+  gap: 16px;
+  max-width: 600px;
+  margin: 30px auto;
+  border: 2px dashed var(--border-color);
+  transition: var(--transition-smooth);
+}
+
+.empty-grid-overlay:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.empty-state-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--input-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  transition: var(--transition-smooth);
+  animation: pulse-border 2s infinite;
+}
+
+.empty-state-icon i {
+  width: 32px;
+  height: 32px;
+  color: var(--primary);
+}
+
+@keyframes pulse-border {
+  0% {
+    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.3);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(20, 184, 166, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0);
+  }
+}
+
+.empty-grid-overlay h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.empty-grid-overlay p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  max-width: 420px;
+  line-height: 1.5;
+}
+
+.empty-state-actions {
+  margin-top: 12px;
+}
+
+.editable-header {
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  cursor: text;
+  display: inline-block;
+  min-width: 30px;
+  border: 1px dashed transparent;
+  text-transform: none; /* Let them type mixed case units */
+  transition: var(--transition-smooth);
+}
+
+.editable-header:hover {
+  background-color: var(--input-bg);
+  border-color: var(--text-muted);
+  color: var(--primary);
+}
+
+.editable-header:focus {
+  outline: none;
+  background-color: var(--bg-surface);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   16. PREMIUM UX ANIMATIONS AND MICRO-INTERACTIONS
+   ========================================================================== */
+
+/* Fade In & Scale Up Keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Base Page Load Animations */
+.app-header {
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stats-section .stat-card {
+  animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Staggered Delay for Stats Cards */
+.stats-section .stat-card:nth-child(1) { animation-delay: 0.05s; }
+.stats-section .stat-card:nth-child(2) { animation-delay: 0.10s; }
+.stats-section .stat-card:nth-child(3) { animation-delay: 0.15s; }
+.stats-section .stat-card:nth-child(4) { animation-delay: 0.20s; }
+.stats-section .stat-card:nth-child(5) { animation-delay: 0.25s; }
+
+.sidebar-panel {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.15s;
+}
+
+.grid-panel {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.2s;
+}
+
+/* Premium Panel & Card Hover Elevations */
+.panel-card, .grid-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, box-shadow 0.4s !important;
+}
+
+.panel-card:hover, .grid-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(220, 38, 38, 0.3);
+  box-shadow: var(--shadow-md), 0 10px 30px rgba(220, 38, 38, 0.04) !important;
+}
+
+/* Premium Dynamic Stat Card Glow */
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, box-shadow 0.4s !important;
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.06) 0%, transparent 65%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-lg), var(--shadow-glow) !important;
+}
+
+.stat-card:hover::after {
+  opacity: 1;
+}
+
+/* Button Pop and Feedback anims */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.15);
+  opacity: 0.95;
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Interactive Grid Quantity Input Pops */
+.grid-qty-input {
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.grid-qty-input:hover {
+  background-color: var(--input-bg);
+  border-color: rgba(220, 38, 38, 0.3);
+}
+
+.grid-qty-input:focus {
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15) !important;
+  border-color: var(--primary) !important;
+  background-color: var(--bg-surface) !important;
+  z-index: 10;
+}
+
+/* Interactive Table Headers & Row Highlight */
+.sales-grid-table tbody tr {
+  transition: background-color 0.25s ease;
+}
+
+.sales-grid-table tbody tr:hover {
+  background-color: var(--table-hover) !important;
+}
+
+.editable-cell-text {
+  transition: background-color 0.25s, color 0.25s, box-shadow 0.25s;
+}
+
+.editable-cell-text:focus {
+  box-shadow: 0 0 0 2px var(--primary) !important;
+}
+
+/* Modal Entry Scale */
+.modal-backdrop {
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.modal-card {
+  transform: scale(0.92) translateY(15px);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.modal-backdrop.show .modal-card {
+  transform: scale(1) translateY(0);
+}
+
+/* Shimmer Loading Sheen for stat values (during page load / reload) */
+.shimmer-bg {
+  background: linear-gradient(90deg, var(--input-bg) 25%, var(--table-hover) 50%, var(--input-bg) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* ==========================================================================
+   17. SEPARATE WELCOME SCREEN PAGE (PAGE 1) - FULL SCREEN BACKGROUND IMAGE
+   ========================================================================== */
+.welcome-page-view {
+  min-height: 100vh;
+  width: 100%;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)), url('Gemini_Generated_Image_ker4ahker4ahker4.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 40px;
+  padding-bottom: 30px;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  /* Soft floating background visual effect */
+  animation: bgFloat 20s ease-in-out infinite alternate;
+}
+
+@keyframes bgFloat {
+  0% {
+    background-position: 50% 50%;
+  }
+  100% {
+    background-position: 52% 48%;
+  }
+}
+
+.welcome-centered-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  max-width: 800px;
+  width: 100%;
+}
+
+.welcome-brand-logo-absolute {
+  width: 100px;
+  height: 100px;
+  background-color: white;
+  border-radius: var(--radius-md);
+  padding: 8px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  animation: slowFadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.welcome-brand-logo-absolute:hover {
+  transform: scale(1.06) rotate(-1deg);
+}
+
+.welcome-brand-logo-absolute img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.welcome-title-animated {
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  color: var(--text-primary);
+  background: linear-gradient(135deg, var(--text-primary) 30%, var(--primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: slowFadeInUp 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.15s;
+}
+
+.welcome-action-animated {
+  animation: slowFadeInUpDelay 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.45s;
+}
+
+.welcome-enter-btn {
+  padding: 14px 32px !important;
+  font-size: 0.95rem !important;
+  border-radius: var(--radius-md) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 25px rgba(220, 38, 38, 0.15) !important;
+}
+
+/* Custom Keyframe Animations */
+@keyframes slowFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slowFadeInUpDelay {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Split Layout overrides */
+@media (max-width: 768px) {
+  .welcome-page-view {
+    padding: 30px;
+  }
+  .welcome-centered-container {
+    gap: 28px;
+  }
+  .welcome-title-animated {
+    font-size: 2.1rem;
+  }
+}
+
